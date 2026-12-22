@@ -52,6 +52,12 @@ window.FB = {
   },
   updateSession: (sid, up) => updateDoc(doc(db, "sessions", sid), up),
   saveMine: (sid, m) => setDoc(doc(db, "sessions", sid, "mine", uid()), { ...m, updatedAt: serverTimestamp() }),
+  async deleteSession(sid, code) {
+    const s = await getDoc(doc(db, "sessions", sid));
+    for (const u of (s.exists() ? s.data().members : [])) { try { await deleteDoc(doc(db, "sessions", sid, "mine", u)); } catch (e) {} }
+    await deleteDoc(doc(db, "sessions", sid));
+    if (code) await deleteDoc(doc(db, "codes", code)).catch(() => {});
+  },
   closeCode: code => deleteDoc(doc(db, "codes", code)).catch(() => {}),
   async myTemplates() { const d = await getDoc(doc(db, "users", uid())); return (d.exists() && d.data().templates) || []; },
   saveTemplates: t => setDoc(doc(db, "users", uid()), { templates: t }, { merge: true }),

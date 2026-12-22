@@ -1,0 +1,62 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+
+    // 代碼 → 觀議課室。只能用完整代碼查（get），不能列出全部代碼。
+    match /codes/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn() && request.resource.data.host == me();
+      allow delete: if signedIn() && resource.data.host == me();
+    }
+
+    match /sessions/{sid} {
+      function isMember() { return me() in resource.data.members; }
+      function isHost() { return resource.data.host == me(); }
+      function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+
+      allow read: if signedIn() && isMember();
+      allow create: if signedIn()
+        && request.resource.data.host == me()
+        && request.resource.data.members == [me()];
+      allow delete: if signedIn() && isHost();
+
+      allow update: if signedIn() && (
+        // 主持人：可以改全部（推進狀態、鎖說課、鎖門、移除成員、轉移主持人、共識分數）
+        isHost()
+        // 授課教師：說課未鎖定時，只能改說課內容
+        || (resource.data.teacher == me() && !resource.data.planLocked && changed().hasOnly(['plan']))
+        // 其他成員：只能加議課筆記、標記自己評完
+        || (isMember() && resource.data.stage < 4 && changed().hasOnly(['notes', 'done'])
+            && request.resource.data.done.diff(resource.data.get('done', {})).affectedKeys().hasOnly([me()]))
+        // 用代碼加入：只能把「自己」加進成員；鎖門或結案就不行
+        || (!isMember() && !resource.data.get('doorLocked', false) && resource.data.stage < 4
+            && changed().hasOnly(['members', 'memberNames'])
+            && request.resource.data.members.toSet().difference(resource.data.members.toSet()) == [me()].toSet()
+            && resource.data.members.toSet().difference(request.resource.data.members.toSet()).size() == 0
+            && request.resource.data.memberNames.diff(resource.data.memberNames).affectedKeys().hasOnly([me()]))
+      );
+
+      // 每位成員自己的觀課紀錄、評分、自評、省思
+      // 揭曉（stage ≥ 3）前只有本人看得到；揭曉後全體成員可讀。結案後不能再改。
+      match /mine/{uid} {
+        function sess() { return get(/databases/$(database)/documents/sessions/$(sid)).data; }
+        allow read: if signedIn() && (me() == uid || (me() in sess().members && sess().stage >= 3));
+        allow write: if signedIn() && me() == uid && me() in sess().members && sess().stage < 4;
+        allow delete: if signedIn() && sess().host == me();
+      }
+    }
+
+    // 個人模板
+    match /users/{uid} {
+      allow read, write: if signedIn() && me() == uid;
+    }
+    // 系統模板：所有人可讀；只有管理者（在主控台手動編輯）可寫
+    match /config/{doc} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+  }
+}
