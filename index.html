@@ -81,12 +81,32 @@ svg [fill]:not(text):not(line){cursor:pointer}svg line[stroke-width="4"]{cursor:
 #main{padding-bottom:40vh}
 .ev .i{position:absolute;top:4px;right:6px;width:20px;height:20px;border-radius:50%;background:#e3eada;color:#4b5b3a;font-size:12px;line-height:20px;text-align:center;font-style:normal}.ev{position:relative}.ev.xev{background:#efefea;border-color:#c9c9c0}
 .tb.map td input:not([type=checkbox]){width:100%;margin:2px 0;font:inherit}.tb.map td input.muted{font-size:13px}.tb.map tr.evoff{opacity:.45}.tb.map td.rec{font-size:12px;max-width:220px}.tb.map th small{font-weight:400;color:#6f7a64}
+.q9{background:var(--paper,#fffdf8);border:1px solid #dfe5d6;border-radius:12px;padding:12px 14px;margin:10px 0}
+.q9 .qt{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.q9 .qt b{font-size:16px}.q9 .num{color:#4b5b3a;font-weight:800}
+.q9 .req{font-size:12px;background:#4b5b3a;color:#fff;border-radius:8px;padding:0 7px}.q9 .opt{font-size:12px;color:#6f7a64;border:1px solid #dfe5d6;border-radius:8px;padding:0 7px}
+.q9 textarea,.q9 input:not([type=checkbox]):not([type=file]){width:100%;font:inherit;border:1px solid #dfe5d6;border-radius:10px;padding:8px 10px;background:#fff;margin-top:6px}
+details.ex{margin-top:6px;font-size:14px;color:#6f7a64}details.ex>summary{cursor:pointer;color:#4b5b3a}details.ex>div{background:#f0f4ea;border-radius:8px;padding:8px 10px;margin-top:4px}
+.rows .r{display:flex;gap:6px;align-items:flex-start}.rows .r input{flex:1}.rows .r .x,.kgi .x{border:0;background:none;color:#a0624a;font-size:20px;cursor:pointer;margin-left:auto}
+.add{margin-top:8px;border:1px dashed #9caf88;background:#fff;color:#4b5b3a;border-radius:10px;padding:5px 12px;font:inherit;cursor:pointer}
+.cls{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px;align-items:center}.cls button{font:inherit;font-size:13px;border:1px solid #dfe5d6;background:#fff;border-radius:14px;padding:2px 10px;cursor:pointer;color:#6f7a64}.cls button.on{background:#4b5b3a;border-color:#4b5b3a;color:#fff}
+.qrow{border-top:1px dashed #dfe5d6;padding-top:6px;margin-top:6px}.qrow:first-child{border-top:0}
+.adv{border:1px solid #dfe5d6;border-radius:12px;padding:8px 14px;margin:12px 0;background:#fffdf8}.adv>summary{cursor:pointer;font-weight:700;color:#4b5b3a}
+.lens{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.lens button{font:inherit;font-size:14px;border:1px solid #c5d2b5;background:#fff;border-radius:16px;padding:3px 12px;cursor:pointer}.lens button.on{background:#4b5b3a;color:#fff;border-color:#4b5b3a}
+.ql2{font-size:14px;color:#6f7a64;margin:10px 0 2px}.kgi{display:flex;gap:6px;align-items:flex-start}.kgo{display:flex;gap:6px}.kgo.on{background:#e3eada}.kgo b,.kgi b{white-space:nowrap}
+.qt.edit{gap:6px}.qt.edit input[data-qtitle]{flex:1 1 260px;font-weight:700}.tplbar{gap:8px;flex-wrap:wrap;margin-bottom:6px}.tplbar select{font:inherit;padding:4px}
+.q9 .qhint{color:#9a9f92;font-size:14px;margin-top:2px}.hint-in{flex:1 1 100%;font-size:13px!important;color:#6f7a64}
 </style></head><body>
-<header><div class="top"><h1>QT 觀議課助手 <span class="muted">v8</span></h1>
+<header><div class="top"><h1>QT 觀議課助手 <span class="muted">v10</span></h1>
 <span class="muted" id="who"></span></div>
 <nav id="tabs"></nav><div id="status"></div></header><main id="main"></main>
 <script>window.QT_ADMINS=["oohrzir@tngs.tn.edu.tw"];</script>
 <script>window.QTDATA={"1.1": {"n": "深度知識", "q": "在何種程度上，所處理的知識聚焦於少數關鍵概念（key concepts），以及概念彼此之間的關係？", "lv": {"5": "知識有深度，因為整節課持續聚焦於關鍵觀念或概念。", "4": "本節課大部分的內容知識是有深度的。對核心概念或觀念的持續聚焦，偶爾被膚淺或無關的觀念或概念打斷。", "3": "教學過程中對知識的處理深淺不一。課堂中可能處理了某個重要觀念，但整體而言，並未在整節課中持續聚焦於關鍵概念與觀念。", "2": "教師或學生提及或涵蓋了一些關鍵概念與觀念，但僅止於表面層次。", "1": "本節課幾乎所有的內容知識都是淺薄的，因為並未處理重要的概念或觀念。"}}, "1.2": {"n": "深度理解", "q": "在何種程度上，學生展現出對核心觀念及這些核心觀念彼此之間關係的深刻且有意義的理解？", "lv": {"5": "幾乎所有學生在整節課中都展現出深度理解。", "4": "多數學生在本節課相當大的一部分時間裡，提出能展現深度理解的資訊、論證或推理。", "3": "深度理解程度不一。學生在本節課的不同時段同時展現出淺薄與較深入的理解。某些學生理解的核心概念，其他學生未必理解。", "2": "對多數學生而言，本節課大部分時間的理解是淺薄的，只有一兩個小例外。", "1": "學生僅展現淺薄的理解。"}}, "1.3": {"n": "問題化知識", "q": "在何種程度上，學生能認識到知識是被建構的，因此是可以被質疑的？", "lv": {"5": "知識被視為社會建構的，多元及／或相互衝突的詮釋被呈現並深入探究，達到能判斷某一詮釋在特定脈絡中是否恰當的程度。", "4": "知識被視為社會建構的，多元觀點不僅被呈現，還透過質疑其基本預設（assumptions）而被探究。", "3": "知識被視為可容納多元觀點、是社會建構的，因此可以被質疑。", "2": "部分知識被視為可容納多元觀點。", "1": "所有知識都僅以事實呈現，不容質疑。"}}, "1.4": {"n": "高層次思考", "q": "在何種程度上，學生經常投入需要他們組織、重組、應用、分析、綜合與評鑑知識與資訊的思考？", "lv": {"5": "所有學生在幾乎所有時間都展現高層次思考。", "4": "多數學生在至少一項占本節課相當大比重的主要活動中展現高層次思考。", "3": "在本節課相當一部分時間裡，學生主要展現例行性的低層次思考。至少有一個重要的問題或活動，讓多數學生進行了某些高層次思考。", "2": "學生主要展現低層次思考，但在某個時間點，至少有部分學生進行了高層次思考，僅是課堂中的小插曲。", "1": "學生僅展現低層次思考。他們只是接收或背誦預先設定的知識，或參與例行練習；本節課中沒有任何活動讓學生超越單純的知識重現。"}}, "1.5": {"n": "後設語言", "q": "在何種程度上，課堂經常針對語言及其在不同脈絡中的使用提供評述？", "lv": {"5": "後設語言使用程度高。整節課經常針對語言使用進行評述。", "4": "週期性地使用後設語言。教師或學生在課堂中的數個時間點，針對語言的某些面向進行評述。", "3": "有一些後設語言的使用。在課堂開始時或某個關鍵時點，教師或學生停下來解釋，或針對語言的某個面向進行「迷你課程」（mini-lesson），例如文類（genre）、詞彙、記號或符號。", "2": "後設語言程度低。課堂中有解釋術語，或教師或學生停下來對語言做價值判斷或評論；然而，並沒有提供與語言相關的釐清或協助。", "1": "沒有後設語言。整節課進行中，教師或學生都沒有停下來評論所使用的語言。"}}, "1.6": {"n": "實質溝通", "q": "在何種程度上，學生經常針對所接觸的觀念與概念，投入持續的對話（以口語、書寫或藝術形式）？", "lv": {"5": "整節課都有具持續性互動的實質溝通，並由教師及／或學生為溝通搭建鷹架（scaffolding）。", "4": "約半節課有具持續性互動的實質溝通，並由教師及／或學生為對話搭建鷹架。", "3": "學生之間及／或師生之間偶爾出現實質溝通，且至少包含兩次持續性互動。", "2": "學生之間及／或師生之間只有短暫的實質溝通。", "1": "本節課幾乎沒有實質溝通。"}}, "2.1": {"n": "明確品質標準", "q": "在何種程度上，這些標準是發展與評量學生作品時經常使用的參照點？", "lv": {"5": "整節課中，關於作品品質的詳細標準被明確提出或反覆強化，且一致地有證據顯示學生依據這些標準檢視自己作品的品質。", "4": "課堂中，關於作品品質的詳細標準被明確提出或強化，且有證據顯示部分學生在部分時間依據這些標準檢視自己作品的品質。", "3": "課堂中明確提出了關於作品品質的詳細標準，但沒有證據顯示學生運用這些標準檢視自己作品的品質。", "2": "對於所期望的作品品質，只有概括性的說明。", "1": "沒有任何關於作品品質的明確說明，只明確提出技術性與程序性標準。"}}, "2.2": {"n": "投入", "q": "在何種程度上，學生展現持續的興趣與專注？", "lv": {"5": "認真投入。所有學生在幾乎所有時間都深度投入於追求本節課的實質內容。", "4": "普遍投入。多數學生在大部分時間都專注於學習任務，追求本節課的實質內容。多數學生看起來認真看待學習工作且努力嘗試。", "3": "投入程度不一。多數學生在部分課堂時段認真投入，但在其他時段可能顯得漠不關心；明顯偏離學習任務的學生很少。", "2": "零星投入。多數學生在大部分時間顯得冷漠、不在乎，或只是偶爾積極執行指定的活動。部分學生可能明顯偏離學習任務。", "1": "低度投入或疏離。學生經常偏離學習任務，甚至可能干擾課堂，從許多學生的不專注或嚴重干擾行為可見一斑。這是本節課大部分時間的主要特徵。"}}, "2.3": {"n": "高期望", "q": "在何種程度上，概念上的冒險（conceptual risk-taking）受到鼓勵與獎勵？", "lv": {"5": "所有學生在整節課中都參與具挑戰性的學習工作。他們受到（明確地或透過課堂歷程）鼓勵去努力嘗試與冒險，並因此受到肯定。", "4": "多數學生在本節課大部分時間參與具挑戰性的學習工作。他們受到（明確地或透過課堂歷程）鼓勵去努力嘗試與冒險，並因此受到肯定。", "3": "許多學生在至少半節課的時間參與具挑戰性的學習工作。他們受到（明確地或透過課堂歷程）鼓勵去努力嘗試與冒險，並因此受到肯定。", "2": "部分學生在至少一部分課堂時間參與具挑戰性的學習工作。他們受到（明確地或透過課堂歷程）鼓勵去努力嘗試與冒險，並因此受到肯定。", "1": "沒有學生或只有少數學生參與任何具挑戰性的學習工作。"}}, "2.4": {"n": "社會支持", "q": "在何種程度上，課堂中沒有負面的人身評論或貶抑？", "lv": {"5": "社會支持強。來自學生與教師的支持性行為或評論指向所有學生，包括徵求並重視所有人的貢獻。", "4": "社會支持明顯正向。支持性行為與評論指向多數學生，包括明顯嘗試支持較為退縮的學生。", "3": "社會支持中性或略為正向。雖然沒有觀察到破壞性行為，但支持性行為或評論指向的是最投入課堂的學生，而非較為退縮的學生。", "2": "社會支持好壞參半。同時觀察到破壞性與支持性的行為或評論。", "1": "社會支持低。教師或學生的行動或評論造成「貶抑」（put-downs），課堂氛圍是負面的。"}}, "2.5": {"n": "學生自我規範", "q": "在何種程度上，學生展現自主性與主動性，使得只需極少的注意力用於管教與規範學生行為？", "lv": {"5": "所有學生在幾乎所有時間都展現出規範自身行為的自主性與主動性，課堂進行不受打斷。", "4": "多數學生在大部分時間展現出規範自身行為的自主性與主動性，課堂幾乎沒有中斷。課堂中，教師有一兩次評論或糾正學生的行為或走動。", "3": "許多學生展現出規範自身行為的自主性與主動性，課堂進行連貫。然而，教師數次規範行為，對全班發表關於行為的說明，或可能聚焦於行為不當的學生。", "2": "部分學生展現出規範自身行為的自主性與主動性，但課堂仍因管教及／或規範事項而大幅中斷，這些中斷可能是為了防範不良行為、糾正先前的行為，或是對學生不良行為的即時反應。", "1": "很少學生展現出規範自身行為的自主性與主動性。教師花在管教與規範學生行為的時間，多於教學與學習。"}}, "2.6": {"n": "學生自主", "q": "在何種程度上，學生對於與其學習相關之活動的選擇，以及進行這些活動的方法與方式，擁有某種程度的主導權？", "lv": {"5": "學生自主程度高。學生決定課程的許多重要面向，不論是無須經教師核可，或需經教師核可。", "4": "學生自主程度相當高。教師與學生之間針對課程至少某些重要面向，進行了一些商議或協商。", "3": "有一些學生自主。學生在課程的某些重要面向上擁有一定的掌控權。", "2": "學生自主程度低。雖然學生在課程的某些面向（選擇、時間、步調、評量）上擁有一些掌控權，但這種掌控極少或微不足道。", "1": "沒有學生自主的證據。課程的所有面向都由教師為學生明確指定。"}}, "3.1": {"n": "背景知識", "q": "在何種程度上，課程經常且明確地以學生的背景知識為基礎，包括校內的先備知識以及其個人生活的其他面向？", "lv": {"5": "學生的背景知識一致地被納入課程，且與校外背景知識有實質的連結。", "4": "學生的背景知識被提及或引出數次，與本節課的實質內容連結，且至少與校外背景知識有一些連結。", "3": "學生的背景知識被簡短提及或引出，與本節課的實質內容連結，且至少與校外背景知識有一些連結。", "2": "學生的背景知識被提及或引出，但流於瑣碎及／或未與本節課的實質內容連結。", "1": "未提及或引出學生的背景知識。"}}, "3.2": {"n": "文化知識", "q": "在何種程度上，課程經常納入多元社會群體的文化知識？", "lv": {"5": "整節課中，實質的文化知識受到承認與重視，且這些知識被接納為與主流文化同等。", "4": "課程中實質的文化知識受到承認與重視，並對主流文化的框架有某種程度的挑戰。", "3": "課程中有一些文化知識受到承認與重視，但仍在主流文化的框架之內。", "2": "課程中可見一些文化知識，但以膚淺的方式處理。", "1": "在本節課的實質內容中，沒有明顯地承認或重視非主流的文化知識。"}}, "3.3": {"n": "知識統整", "q": "在何種程度上，課程經常展現學科之間、學科之內以及主要學習領域（key learning areas）之間的連結？", "lv": {"5": "教師及／或學生經常在主題或學科領域之間建立有意義的連結。", "4": "教師及／或學生在主題或學科領域之間建立了數個有意義的連結。", "3": "教師及／或學生在主題或學科領域之間建立了至少一個有意義的連結。", "2": "只建立了一些次要或瑣碎的連結。知識大多侷限於特定主題或學科領域。", "1": "沒有有意義的連結。所有知識都嚴格侷限於單一主題或學科領域內明確界定的範圍。"}}, "3.4": {"n": "包容性", "q": "在何種程度上，課程納入並公開重視班上所代表的各種社會與文化背景之所有學生的參與？", "lv": {"5": "來自所有群體的學生都被納入課程的所有面向，且他們被納入的程度既重要，也與其他社會群體學生被納入的程度相當。", "4": "來自所有群體的學生以重要的方式被納入課程的大多數面向，但不同社會群體被納入的程度似乎仍有些不均。", "3": "來自所有群體的學生被納入課程的大多數面向，但某些群體學生被納入的程度，相對於其他群體可能是次要或微不足道的。", "2": "部分學生被排除或自我排除於大多數課程活動之外，僅在課堂中一兩次有次要形式的納入。", "1": "部分學生在整節課中都被排除或自我排除於課程活動之外。"}}, "3.5": {"n": "連結性", "q": "在何種程度上，課堂活動提供學生與課堂和學校之外的受眾分享作品的機會？", "lv": {"5": "學生認識並探究課堂知識與課堂外情境之間的連結，其方式能創造個人意義並凸顯該知識的重要性。這種意義與重要性強烈到足以促使學生投入影響課堂外受眾的行動。", "4": "學生認識並探究課堂知識與課堂外情境之間的連結，其方式能創造個人意義並凸顯該知識的重要性。可能有影響課堂外受眾的嘗試。", "3": "學生認識到課堂知識與課堂外情境之間的某些連結，這可能包括與課堂外的受眾分享作品，但他們並未探究這些連結的意涵，這些連結在很大程度上仍是抽象或假設性的。", "2": "教師或學生嘗試將所學與課堂外的世界連結，但連結薄弱且膚淺或瑣碎。", "1": "本節課與自身之外的任何事物都沒有明確的連結。教師與學生都未提出學校以外的理由，來說明本節課的價值。"}}, "3.6": {"n": "敘事", "q": "在何種程度上，課程運用敘事來豐富學生的理解？", "lv": {"5": "整節課都運用敘事來提升本節課實質內容的意義性。", "4": "本節課相當大的一部分時間運用敘事，來提升本節課實質內容的意義性。", "3": "本節課在數個時間點運用敘事，來提升本節課實質內容的意義性。", "2": "敘事偶爾被使用，只是本節課的次要部分，及／或與本節課的實質內容關聯鬆散。", "1": "本節課完全沒有使用敘事，或所使用的敘事與本節課實質內容脫節，或使課程偏離實質內容。"}}};</script><script>/* ===== QT 觀議課助手 骨架 v3（假資料，未接 Firebase）===== */
+/* ===== QT 觀議課助手 骨架 v3（假資料，未接 Firebase）===== */
+/* ===== QT 觀議課助手 骨架 v3（假資料，未接 Firebase）===== */
+/* ===== QT 觀議課助手 骨架 v3（假資料，未接 Firebase）===== */
+/* ===== QT 觀議課助手 骨架 v3（假資料，未接 Firebase）===== */
+/* ===== QT 觀議課助手 骨架 v3（假資料，未接 Firebase）===== */
+/* ===== QT 觀議課助手 骨架 v3（假資料，未接 Firebase）===== */
 /* ===== QT 觀議課助手 骨架 v3（假資料，未接 Firebase）===== */
 /* ===== QT 觀議課助手 骨架 v3（假資料，未接 Firebase）===== */
 /* ===== QT 觀議課助手 骨架 v3（假資料，未接 Firebase）===== */
@@ -120,7 +140,7 @@ const SYS_TEMPLATES=[
 const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()+d.getSeconds()/60;};
 const hm=m=>{m=Math.floor(m);return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const pf=(s,re)=>(s.plan.fields.find(f=>re.test(f.label))||{}).val||'';
+const pf=()=>'';
 const lines=t=>String(t||'').split(/\n|；|;/).map(x=>x.trim()).filter(Boolean);
 
 /* ---------- 資料層：Firebase（由 fb.js 提供 window.FB） ---------- */
@@ -206,15 +226,15 @@ function home(){if(!home._l){home._l=1;loadMy().then(()=>{if(PAGE==='home')home(
  <section><h2>我的觀議課室</h2>${mine.map(x=>`<div class="row card"><div><b>${esc(x.meta.unit)}</b><br><span class="muted">${x.meta.date}　${x.meta.start}–${x.meta.end}　${esc(x.meta.cls)}　｜　${x.state}　｜　主持人 ${esc((x.memberNames||{})[x.host]||'')}</span></div><div class="row"><button class="btn" data-open="${x.id}">進入</button>${x.host===ME?`<button class="link" data-sdel="${x.id}" data-code="${x.code}" data-name="${esc(x.meta.unit)}">刪除</button>`:''}</div></div>`).join('')||'<p class="muted">還沒有加入任何觀議課室。</p>'}</section>
  <div class="two"><section><h2>建立觀議課室（你會成為主持人）</h2><div class="form">
   <label>日期<input type="date" id="c_date" value="${new Date().toISOString().slice(0,10)}"></label><label>開始<input type="time" id="c_s" value="10:10"></label><label>結束<input type="time" id="c_e" value="11:00"></label>
-  <label>學校<input id="c_school" value="台南女中"></label><label>科目<input id="c_sub" value="化學"></label><label>年級班級<input id="c_cls"></label><label>單元<input id="c_unit"></label><label>教室<input id="c_room"></label>
-  <label>說課模板<select id="c_tpl">${tpls.map(t=>`<option value="${t[0]}">${esc(t[1])}</option>`).join('')}</select></label></div><button class="btn pri" id="create">建立並產生代碼</button></section>
+  <label>學校<input id="c_school" value="台南女中"></label><label>科目<input id="c_sub" value="化學"></label><label>年級班級<input id="c_cls"></label><label>單元<input id="c_unit"></label><label>教室<input id="c_room"></label><label>說課模板<select id="c_tpl">${[DEF_TPL,...MYTPL].map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('')}</select></label>
+</div><button class="btn pri" id="create">建立並產生代碼</button></section>
  <section><h2>用代碼加入</h2><p class="muted">向主持人要 6 碼代碼。</p><input id="j_code" placeholder="輸入代碼" autocapitalize="characters" style="width:100%"><button class="btn pri" id="join" style="margin-top:8px">加入</button></section></div>`;
  $$('[data-open]').forEach(b=>b.onclick=()=>{openSession(b.dataset.open,'plan');render();});
  $$('[data-sdel]').forEach(b=>b.onclick=async()=>{if(!confirm('刪除「'+b.dataset.name+'」？所有人的說課、觀課、議課資料都會消失，無法復原。'))return;if(prompt('確定刪除請輸入「刪除」')!=='刪除')return;try{if(CURS&&CURS.id===b.dataset.sdel)closeSession();await FB.deleteSession(b.dataset.sdel,b.dataset.code);await loadMy();home();flash('已刪除');}catch(e){alert('刪除失敗：'+(e.code||e.message));}});
  $('#join').onclick=async()=>{const c=$('#j_code').value.trim().toUpperCase();if(!c)return;try{const id=await FB.join(c,USERS[ME]||FB.me().displayName);openSession(id,'obs');render();}catch(e){alert(e.message);}};
- $('#create').onclick=async()=>{const id=$('#c_tpl').value,t=[...SYSTPL,...MYTPL].find(x=>x.id===id);
-  const d={state:'籌備',stage:0,planLocked:false,doorLocked:false,host:ME,teacher:ME,members:[ME],memberNames:{[ME]:FB.me().displayName||MEMAIL},template:id,meta:{date:$('#c_date').value,start:$('#c_s').value,end:$('#c_e').value,school:$('#c_school').value,subject:$('#c_sub').value,cls:$('#c_cls').value,unit:$('#c_unit').value||'（未命名單元）',room:$('#c_room').value},
-   plan:{fields:t.fields.map(f=>({label:f[0],req:f[1],val:''})),extras:[''],images:[],focus:[],expected:{},map:{}},consensus:{},notes:[],done:{}};
+ $('#create').onclick=async()=>{
+  const d={state:'籌備',stage:0,planLocked:false,doorLocked:false,host:ME,teacher:ME,members:[ME],memberNames:{[ME]:FB.me().displayName||MEMAIL},meta:{date:$('#c_date').value,start:$('#c_s').value,end:$('#c_e').value,school:$('#c_school').value,subject:$('#c_sub').value,cls:$('#c_cls').value,unit:$('#c_unit').value||'（未命名單元）',room:$('#c_room').value},
+   plan:{items:tplItems([DEF_TPL,...MYTPL].find(t=>t.id===$('#c_tpl').value)||DEF_TPL),align:{},images:[],focus:[],expected:{}},consensus:{},notes:[],done:{}};
   try{const {id:sid,code}=await FB.create(d);await loadMy();alert('已建立，代碼：'+code+'\n把代碼傳給夥伴就能加入。');openSession(sid,'plan');render();}catch(e){alert('建立失敗：'+(e.code||e.message));}};}
 async function loadMy(){MYS=await FB.mySessions();MYTPL=await FB.myTemplates();const st=await FB.sysTemplates();if(st&&st.length)SYSTPL=st;}
 
@@ -226,87 +246,137 @@ const MAPK=MAIN.filter(k=>k!=='X1');
 const fcol=id=>{const i=S().plan.focus.indexOf(id);return i<0?null:FC[i%FC.length];};
 const chip=(id,o={})=>{const c=fcol(id);return `<span class="chip ${c?'f':'g'} ${o.off?'off':''}" style="${c?`--fc:${c}`:''}" ${o.attr||''} title="${id} ${QT[id].n}">${id}${o.short?'':' '+QT[id].n}${o.x?`<button ${o.x}>×</button>`:''}</span>`;};
 const uid8=()=>Math.random().toString(36).slice(2,10);
-const defEvents=()=>[...MAPK.map(k=>({k,t:EV[k].t,s:EV[k].s})),...MORE.map(k=>({k,t:EV[k].t,s:EV[k].s,more:1}))];
-const evList=()=>{const s=S();return s.plan.events||defEvents();};
-const evt=k=>evList().find(x=>x.k===k)||EV[k]||{k,t:k,s:''};
-const sug=k=>EV[k]?EV[k].tags:[];
-const mapOf=k=>{const s=S();if(k==='eng')return ['2.2'];if(k==='note'||k==='X1')return [];const m=s.plan.map||{};return m[k]?m[k].filter(t=>s.plan.focus.includes(t)):sug(k).filter(t=>s.plan.focus.includes(t));};
 const recOf=k=>{const f=S().plan.focus;return sug(k).filter(t=>!f.includes(t));};
-function basisText(k){const x=evt(k),tg=sug(k);let t=`【${x.t}】${x.s?'　'+x.s:''}\n`;
+function basisText(k){const x=evt(k),tg=sug(k).filter(Boolean);let t=`【${x.t}】${x.s?'　'+x.s:''}\n`;
  if(EV[k]&&EV[k].h)t+=`\n觀察提示：${EV[k].h}\n`;
- t+=tg.length?`\n系統建議它可能是以下指標的證據（QT 原文核心提問）：\n`+tg.map(id=>`・${id} ${QT[id].n}：${QT[id].q}`).join('\n'):'\n這是授課教師自訂的現象，系統沒有預設對應的指標。';
- return t+`\n\n說明：這份課堂現象清單是社群依 QT 原文量尺整理的觀察輔助，不是 QT 官方事件表；授課教師可在說課時增刪、改名。`;}
-function showTip(txt){let b=$('#tip');if(!b){b=document.createElement('div');b.id='tip';document.body.appendChild(b);}b.innerHTML=`<button class="link x" onclick="this.parentNode.remove()">×</button><div>${esc(txt)}</div>`;}
+ t+=tg.length?`\n系統建議它可能是以下指標的證據（QT 原文核心提問）：\n`+tg.map(id=>`・${id} ${QT[id].n}：${QT[id].q}`).join('\n'):'\n系統對這一項沒有建議的指標，依授課教師在說課 ③ 的設定。';
+ return t+`\n\n說明：建議是社群依 QT 原文量尺整理的觀察輔助，不是 QT 官方規定。`;}
+function showTip(txt){let b=$('#tip');if(!b){b=document.createElement('div');b.id='tip';document.body.appendChild(b);}b.dataset.t=Date.now();b.innerHTML=`<button class="link x" onclick="this.parentNode.remove()">×</button><div>${esc(txt)}</div>`;}
 
 /* ---------- 說課 ---------- */
+/* ---------- v10 說課：題目可編修的模板 ---------- */
+const LENS=['系統','模式','變化','穩定','交互作用','結構','功能','平衡','能量','關係','模型','過程','尺度','因果','循環','演化','適應','多樣性','守恆','轉換','證據'];
+const QCL=[['f','事實性・有標準答案','Q1'],['c','概念性・要推理','Q2'],['d','辯論性・沒有單一正解','Q3']];
+const QCN={f:'事實性',c:'概念性',d:'辯論性'};
+const ITYPES=[['text','一段文字'],['rows','多列（每列一件事）'],['qs','提問（每題點分類）']];
+const DEF_ITEMS=[
+ {id:'pick',type:'pick',title:'概念透鏡與課綱',hint:'這個單元用哪一兩個大概念來看？對應哪些課綱學習內容？（用點的就好）',req:0},
+ {id:'goal',type:'text',role:'goal',title:'學習目標',hint:'這節課結束時，學生要能說出或做到什麼？',req:1,ex:'學生能用「π 電子共振使苯特別穩定」解釋苯為何不容易加成。<br>寫法提示：用「學生能＋動詞」開頭；說得出因果關係，比列名詞更好。'},
+ {id:'big',type:'text',title:'核心問題',hint:'這節課圍繞哪一個大問題？',req:0,ex:'苯為何表現出與烯烴不同的反應與能量特徵？<br>寫法提示：整個單元會反覆回來問的問題，不是課堂上的某一題。'},
+ {id:'evid',type:'rows',role:'evid',title:'評量證據',hint:'你怎麼知道學生學會了？課堂上會看到學生說什麼、做什麼？',req:1,ph:'學生能…',ex:'學生能指出單雙鍵交錯結構與實驗證據不符之處。<br>寫法提示：寫看得到、聽得到的學生行為，觀課者才記得下來。'},
+ {id:'acts',type:'rows',title:'教學活動',hint:'這節課依序做哪些活動？',req:0,ph:'活動名稱：學生做什麼',ex:'活動 2 取代物異構數推理：根據一氯、二氯取代物數量推論結構。'},
+ {id:'qs',type:'qs',title:'引導問題',hint:'你準備問學生哪些問題？每題點一下它屬於哪一類。',req:0,ph:'寫下一個問題',ex:'有標準答案：為什麼苯在室溫下不與溴水加成？<br>有答案但要推理：單雙鍵交錯結構能否解釋苯的觀察結果？<br>沒有單一正解：如果新數據與共振模型衝突，該修正模型還是質疑數據？'},
+ {id:'mis',type:'rows',role:'mis',title:'迷思概念',hint:'學生可能卡在哪裡，或帶著什麼錯誤想法？',req:0,ph:'學生可能以為…',ex:'苯有三個雙鍵，所以應該像烯烴一樣容易加成。'},
+ {id:'look',type:'text',role:'look',title:'觀課焦點',hint:'想請觀課者特別看什麼？',req:1,ex:'請看活動 2 小組推論時，學生是否用證據說服彼此。'},
+ {id:'perf',type:'text',adv:1,title:'表現任務',hint:'學生在什麼情境完成什麼任務，來展現理解？',req:0,ph:'可以是整個單元的任務，不一定在這節發生',ex:'繪製氫化熱的反應位能圖，並用論證支持苯的穩定性主張。'},
+ {id:'crit',type:'text',adv:1,title:'評量標準',hint:'做到什麼程度算學會？',req:0,ph:'至少寫出「達到」與「未達到」的差別'}];
+const DEF_TPL={id:'sys-plain',name:'系統預設：白話說課',items:DEF_ITEMS};
+const blankItem=d=>({...d,val:d.type==='text'?'':undefined,rows:(d.type==='rows'||d.type==='qs')?[]:undefined,lens:d.type==='pick'?[]:undefined,codes:d.type==='pick'?[]:undefined});
+const tplItems=t=>JSON.parse(JSON.stringify(t.items)).map(blankItem);
+function PI(){const p=S().plan;p.align=p.align||{};if(!p.items){const v=p.v9||{};p.items=tplItems(DEF_TPL);
+  if(p.v9){const it=id=>p.items.find(x=>x.id===id);it('pick').lens=v.lens||[];it('pick').codes=v.codes||[];['goal','big','look','perf','crit'].forEach(k=>it(k).val=v[k]||'');['evid','acts','qs','mis'].forEach(k=>it(k).rows=v[k]||[]);delete p.v9;}}
+ p.items.forEach(x=>(x.rows||[]).forEach(r=>{if(!r.id)r.id=uid8();}));return p.items;}
+const byRole=r=>(PI().find(x=>x.role===r)||{});
+function items(){const out=[];PI().forEach(it=>{if(it.type==='rows'||it.type==='qs')it.rows.forEach(r=>{if((r.t||'').trim())out.push({k:it.id+':'+r.id,g:it.type,role:it.role,gl:it.title,t:r.t,c:r.c});});});return out;}
+const itemOf=k=>items().find(x=>x.k===k);
+const itemSug=it=>it.g==='qs'?(EV[(QCL.find(q=>q[0]===it.c)||[])[2]]||{tags:[]}).tags:it.role==='mis'?['1.2','2.4']:it.role==='evid'?['1.2','2.1']:[];
+function evList(){const s=S();const out=items().filter(it=>it.g==='qs'||(s.plan.align[it.k]||[]).length).map(it=>({k:it.k,t:it.t,s:it.g==='qs'?(QCN[it.c]?QCN[it.c]+'問題':'提問'):shortT(it.gl)}));
+ MAPK.concat(MORE).forEach(k=>out.push({k,t:EV[k].t,s:EV[k].s,more:1}));return out;}
+const shortT=t=>t.length>14?t.slice(0,14)+'…':t;
+const evt=k=>{const it=itemOf(k);if(it)return {k,t:it.t,s:it.gl};return EV[k]||{k,t:k,s:''};};
+const sug=k=>{const it=itemOf(k);return it?itemSug(it):(EV[k]?EV[k].tags:[]);};
+const mapOf=k=>{const s=S();if(k==='eng')return ['2.2'];if(k==='note'||k==='X1')return [];const a=s.plan.align||{};return (a[k]||(itemOf(k)?[]:sug(k))).filter(t=>s.plan.focus.includes(t));};
+const qClassOf=e=>{const it=itemOf(e.k);if(it&&it.g==='qs')return it.c;return {Q1:'f',Q2:'c',Q3:'d'}[e.k]||null;};
+let EDITQ=false;
+
 function plan(){
- const s=S(),canEdit=!s.planLocked&&(ME===s.teacher||ME===s.host),dis=canEdit?'':'disabled';
- s.plan.map=s.plan.map||{};
- const evs=evList(),SHOW=[['main','觀課主要按鈕'],['more','收在「更多現象」'],['off','這堂課不用']];
- const mapRow=(x,i)=>{const k=x.k,tags=mapOf(k),rec=recOf(k),st=x.off?'off':x.more?'more':'main';
-  return `<tr class="${st==='off'?'evoff':''}"><td>${canEdit?`<input data-et="${i}" value="${esc(x.t)}" placeholder="現象名稱"><input data-es="${i}" value="${esc(x.s||'')}" placeholder="簡短說明（可略）" class="muted">`:`<b>${esc(x.t)}</b><br><span class="muted">${esc(x.s||'')}</span>`}
-   <div class="row"><button type="button" class="link" data-basis="${k}">i 依據</button>${canEdit?`<select data-eshow="${i}">${SHOW.map(([v,l])=>`<option value="${v}" ${st===v?'selected':''}>${l}</option>`).join('')}</select><button type="button" class="link" data-edel="${i}">刪除</button>`:`<span class="muted">${SHOW.find(y=>y[0]===st)[1]}</span>`}</div></td>
-  ${s.plan.focus.map(id=>`<td class="mc"><input type="checkbox" data-mk="${k}" data-mi="${id}" ${tags.includes(id)?'checked':''} ${dis} style="accent-color:${fcol(id)}"></td>`).join('')}
-  <td class="rec">${rec.map(t=>`<span class="chip g">${t} ${QT[t].n}</span>`).join(' ')||'<span class="muted">—</span>'}</td></tr>`;};
- const noEv=s.plan.focus.filter(id=>!evs.some(x=>!x.off&&mapOf(x.k).includes(id)));
+ const s=S(),canEdit=!s.planLocked&&(ME===s.teacher||ME===s.host),dis=canEdit?'':'disabled',IT=PI(),al=s.plan.align,f=s.plan.focus;
+ let n=0;
+ const head=(it,i)=>{const num=it.adv?'':++n;
+  if(EDITQ&&canEdit)return `<div class="qt edit"><span class="num">${num}</span><input data-qtitle="${i}" value="${esc(it.title)}" placeholder="題目名稱"><label class="ck"><input type="checkbox" data-qreq="${i}" ${it.req?'checked':''}>必填</label><label class="ck"><input type="checkbox" data-qadv="${i}" ${it.adv?'checked':''}>收進進階</label><span class="muted">${(ITYPES.find(t=>t[0]===it.type)||['','大方向點選'])[1]}</span><button class="link" data-qup="${i}">↑</button><button class="link" data-qdn="${i}">↓</button><button class="link" data-qdel="${i}">刪除題目</button><input data-qhint="${i}" class="hint-in" value="${esc(it.hint||'')}" placeholder="淺灰色白話說明（選填）"></div>`;
+  return `<div class="qt"><span class="num">${num}</span><b>${esc(it.title)}</b>${it.req?'<span class="req">必填</span>':'<span class="opt">選填</span>'}</div>${it.hint?`<div class="qhint">${esc(it.hint)}</div>`:''}`;};
+ const body=(it,i)=>{
+  if(it.type==='pick')return `<div class="ql2">概念透鏡</div><div class="lens">${[...LENS,...it.lens.filter(l=>!LENS.includes(l))].map(l=>`<button class="${it.lens.includes(l)?'on':''}" data-lens="${i}|${esc(l)}" ${dis}>${esc(l)}</button>`).join('')}${canEdit?`<button data-lens="${i}|+">＋自訂</button>`:''}</div>
+   <details class="ex"><summary>怎麼選？</summary><div>選的大概念要：抽象可遷移（「能量轉換」而非「光合作用」）、跨情境仍成立、能統整多個事實。</div></details>
+   <div class="ql2">課綱學習內容</div><div class="kgsel">${it.codes.map(c=>`<div class="kgi"><b>${c}</b> ${esc(KG[c]||'')}${canEdit?`<button class="x" data-kdel="${i}|${c}">×</button>`:''}</div>`).join('')}</div>
+   ${canEdit?`<details class="ex kgp" ${KF.open?'open':''}><summary>＋從課綱挑選（點條目就加入）</summary><div><div class="cls">${KSTAGE.map(([k,t])=>`<button class="${KF.st===k?'on':''}" data-kst="${k}">${t.replace('（第四學習階段）','')}</button>`).join('')}<label class="ck"><input type="checkbox" id="kchem" ${KF.chem?'checked':''}> 只看化學</label></div><input id="kq" placeholder="搜尋代碼或關鍵字" value="${esc(KF.q)}"><div class="kgl">${Object.keys(KG).filter(c=>KSTAGE.find(x=>x[0]===KF.st)[2](c)&&(!KF.chem||isChem(c))&&(!KF.q||(c+KG[c]).includes(KF.q))).map(c=>`<button class="kgo ${it.codes.includes(c)?'on':''}" data-kadd="${i}|${c}"><b>${c}</b> ${esc(KG[c])}</button>`).join('')}</div></div></details>`:''}`;
+  if(it.type==='text')return `<textarea data-tv="${i}" placeholder="${esc(it.ph||'')}" ${dis}>${esc(it.val||'')}</textarea>`;
+  return `<div class="rows">${it.rows.map((r,j)=>`<div class="${it.type==='qs'?'qrow':''}"><div class="r"><input data-row="${i}|${j}" value="${esc(r.t)}" placeholder="${esc(it.ph||'寫一件事')}" ${dis}>${canEdit?`<button class="x" data-rdel="${i}|${j}">×</button>`:''}</div>${it.type==='qs'?`<div class="cls">${QCL.map(([c,l])=>`<button class="${r.c===c?'on':''}" data-qc="${i}|${j}|${c}" ${dis}>${l}</button>`).join('')}</div>`:''}</div>`).join('')}</div>${canEdit?`<button class="add" data-radd="${i}">＋新增一${it.type==='qs'?'個問題':'列'}</button>`:''}`;};
+ const card=(it,i)=>`<div class="q9">${head(it,i)}${body(it,i)}${it.ex&&!EDITQ?`<details class="ex"><summary>看例子</summary><div>${it.ex}</div></details>`:''}</div>`;
+ const main=IT.map((it,i)=>it.adv?'':card(it,i)).join(''),adv=IT.map((it,i)=>it.adv?card(it,i):'').join('');
+ const its=items(),noEv=f.filter(id=>!its.some(it=>(al[it.k]||[]).includes(id)));
+ const alRow=it=>{const a=al[it.k]||[],rec=itemSug(it).filter(t=>f.includes(t)&&!a.includes(t));
+  return `<tr><td><span class="muted">${esc(shortT(it.gl))}${it.g==='qs'&&QCN[it.c]?'・'+QCN[it.c]:''}</span><br>${esc(it.t)}</td>${f.map(id=>`<td class="mc"><input type="checkbox" data-al="${it.k}|${id}" ${a.includes(id)?'checked':''} ${dis} style="accent-color:${fcol(id)}"></td>`).join('')}
+  <td>${rec.map(t=>`<button class="chip g add" data-alrec="${it.k}|${t}" ${dis}>＋${t} ${QT[t].n}</button>`).join(' ')||'<span class="muted">—</span>'}</td></tr>`;};
+ const tpls=[DEF_TPL,...MYTPL];
  $('#main').innerHTML=`
- <section><h2>基本資料</h2>${ME===s.host&&s.state!=='結案'?`<div class="form">${[['unit','單元'],['date','日期','date'],['start','開始','time'],['end','結束','time'],['school','學校'],['subject','科目'],['cls','年級班級'],['room','教室']].map(([k,l,t])=>`<label>${l}<input data-meta="${k}" ${t?`type="${t}"`:''} value="${esc(s.meta[k]||'')}"></label>`).join('')}</div><p class="muted">主持人可修改；觀課者的紀錄資料會以這裡為預設。</p>`:`<p><b>${esc(s.meta.unit)}</b>　${s.meta.date}　${s.meta.start}–${s.meta.end}　${esc(s.meta.school)}　${esc(s.meta.subject)}　${esc(s.meta.cls)}　${esc(s.meta.room)}</p>`}
-  <p>主持人：<b>${USERS[s.host]}</b>　授課教師：${ME===s.host&&!s.planLocked?`<select id="pickT">${s.members.map(u=>`<option value="${u}" ${u===s.teacher?'selected':''}>${USERS[u]}</option>`).join('')}</select>`:`<b>${USERS[s.teacher]}</b>`}　成員：${s.members.map(u=>USERS[u]).join('、')}</p>
+ <section><h2>基本資料</h2>${ME===s.host&&s.state!=='結案'?`<div class="form">${[['unit','單元'],['date','日期','date'],['start','開始','time'],['end','結束','time'],['school','學校'],['subject','科目'],['cls','年級班級'],['room','教室']].map(([k,l,t])=>`<label>${l}<input data-meta="${k}" ${t?`type="${t}"`:''} value="${esc(s.meta[k]||'')}"></label>`).join('')}</div>`:`<p><b>${esc(s.meta.unit)}</b>　${s.meta.date}　${s.meta.start}–${s.meta.end}　${esc(s.meta.school)}　${esc(s.meta.subject)}　${esc(s.meta.cls)}　${esc(s.meta.room)}</p>`}
+  <p>主持人：<b>${esc(USERS[s.host]||'')}</b>　授課教師：${ME===s.host&&!s.planLocked?`<select id="pickT">${s.members.map(u=>`<option value="${u}" ${u===s.teacher?'selected':''}>${esc(USERS[u]||'')}</option>`).join('')}</select>`:`<b>${esc(USERS[s.teacher]||'')}</b>`}　成員：${s.members.map(u=>esc(USERS[u]||'')).join('、')}</p>
   ${ME===s.host?`<details class="card"><summary>成員管理（主持人）</summary>${s.members.map(u=>`<div class="row"><span style="flex:1">${esc(USERS[u]||u)}${u===s.host?'（主持人）':''}${u===s.teacher?'（授課教師）':''}</span>${u!==s.host?`<button class="link" data-mhost="${u}">轉為主持人</button><button class="link" data-mrm2="${u}">移除</button>`:''}</div>`).join('')}<label class="ck"><input type="checkbox" id="door" ${s.doorLocked?'checked':''}> 鎖門：不再接受新成員用代碼加入</label></details>`:''}
- <div class="row">${s.planLocked?'<span class="lock">說課已鎖定</span>':'<span class="muted">說課尚未鎖定，授課教師與主持人可編輯</span>'}${ME===s.host?`<button class="btn sm" id="lock">${s.planLocked?'解鎖說課（要修改時）':'鎖定說課'}</button>`:''}</div></section>
- <section><h2>① 說課內容</h2>${s.plan.fields.map((f,i)=>`<div class="fld">${esc(f.label)} ${f.req?'<span class="req">必填</span>':'<span class="opt">選填</span>'}${/先備/.test(f.label)?`<div class="kgsel">${(f.pick||[]).map(c=>`<div class="kgi"><b>${c}</b> ${esc(KG[c]||'')}${canEdit?`<button class="link" data-pre="${i}|${c}">移除</button>`:''}</div>`).join('')}</div>${canEdit?`<details class="kgp" ${KF.open?'open':''}><summary>＋從課綱學習內容挑選（點條目就加入）</summary><div class="row">${KSTAGE.map(([k,t])=>`<button type="button" class="chip g ${KF.st===k?'sel':''}" data-kst="${k}">${t}</button>`).join('')}<label class="ck"><input type="checkbox" id="kchem" ${KF.chem?'checked':''}> 只看化學相關</label><input id="kq" placeholder="搜尋代碼或關鍵字，例如：氧化、Jc" value="${esc(KF.q)}" style="flex:1"></div><div class="kgl">${Object.keys(KG).filter(c=>KSTAGE.find(x=>x[0]===KF.st)[2](c)&&(!KF.chem||isChem(c))&&(!KF.q||(c+KG[c]).toLowerCase().includes(KF.q.toLowerCase()))).map(c=>`<button type="button" class="kgo ${(f.pick||[]).includes(c)?'sel':''}" data-pre="${i}|${c}"><b>${c}</b> ${esc(KG[c])}</button>`).join('')||'<p class="muted">找不到符合的條目</p>'}</div></details>`:''}`:''}<textarea data-f="${i}" ${dis} placeholder="${/先備/.test(f.label)?'補充說明（可略）':''}">${esc(f.val)}</textarea></div>`).join('')}
-  <h3>其他補充</h3>${s.plan.extras.map((x,i)=>`<textarea data-x="${i}" ${dis} placeholder="第 ${i+1} 列">${esc(x)}</textarea>`).join('')}${canEdit?'<button class="btn sm" id="addx">＋新增一列</button>':''}
-  <h3>討論時的照片（最多 4 張；會自動壓縮）</h3><div class="imgs">${s.plan.images.map((im,i)=>`<figure><img src="${im.src}"><figcaption><input data-cap="${i}" value="${esc(im.cap)}" placeholder="說明，例如：白板上的指標討論" ${dis}>${canEdit?`<button class="link" data-delimg="${i}">刪除</button>`:''}</figcaption></figure>`).join('')}</div>${canEdit&&s.plan.images.length<4?'<input type="file" id="img" accept="image/*" multiple>':''}</section>
- <section><h2>② 本節重點 QT 指標（勾 2～4 項，依序配色）</h2><p class="muted">點指標的核心提問展開五級量尺，確定後再勾。</p>
-  <div class="qtpick">${QTIDS.map(id=>`<div class="qp ${s.plan.focus.includes(id)?'on':''}" style="${fcol(id)?`--fc:${fcol(id)}`:''}"><label><input type="checkbox" value="${id}" ${s.plan.focus.includes(id)?'checked':''} ${dis}> <b>${id} ${QT[id].n}</b>${fcol(id)?` <span class="sw" style="background:${fcol(id)}"></span>`:''}</label><details><summary>${QT[id].q}</summary><div class="orig">${[5,4,3,2,1].map(v=>`<p><b>${v}</b>　${QT[id].lv[v]}</p>`).join('')}</div></details></div>`).join('')}</div>
-  <h3>預期分數（依教案預估）</h3>${s.plan.focus.map(id=>`<div class="row">${chip(id,{name:1})}${[1,2,3,4,5].map(v=>`<button class="sbtn ${s.plan.expected[id]?.v===v?'sel':''}" data-exp="${id}" data-v="${v}" ${dis}>${v}</button>`).join('')}<input data-expwhy="${id}" placeholder="為什麼" value="${esc(s.plan.expected[id]?.why||'')}" ${dis} style="flex:1"></div>`).join('')||'<p class="muted">先勾選重點指標。</p>'}</section>
- <section><h2>③ 這堂課的「課堂現象 → 重點指標」對應</h2>
- <div class="concept"><b>這張表在做什麼？</b>回答：「這個現象在我這堂課發生時，算不算我選的重點指標的證據？」
-  <ul><li><b>勾了</b>：觀課者點這個現象，紀錄自動標上該指標；觀課頁的累計次數＋1；議課評分時預先勾成證據（觀課者仍可改成「這次沒達成」）。</li>
-  <li><b>沒勾</b>：不算這個指標的證據；觀課者若覺得有，可自己加。</li>
-  <li><b>系統推薦</b>欄只是參考（依 QT 原文量尺），不會自動加到紀錄上；觀課時會以「可能一併達成」讓觀課者一鍵加入。</li>
-  <li>現象可以改名、刪除、新增；用不到的設成「這堂課不用」，觀課頁就不會出現。點「i 依據」看系統為什麼建議。</li></ul>
-  <p class="muted">課堂現象清單是社群依 QT 原文量尺整理的觀察輔助，不是 QT 官方事件表。</p></div>
- ${s.plan.focus.length?`${noEv.length?`<p class="lock">注意：${noEv.map(id=>id+' '+QT[id].n).join('、')} 目前沒有任何現象對應，觀課者會很難收集它的證據。請至少勾一個現象，或新增一個專屬現象。</p>`:''}
-  <table class="tb map"><tr><th>課堂現象</th>${s.plan.focus.map(id=>`<th>${chip(id)}<br><small>算證據？</small></th>`).join('')}<th>系統推薦（不預設）</th></tr>${evs.map(mapRow).join('')}</table>
-  ${canEdit?'<div class="row"><button class="btn sm" id="eadd">＋新增課堂現象</button><button class="btn sm" id="mreset">恢復系統預設</button></div>':''}`:'<p class="muted">先在 ② 勾選重點指標。</p>'}</section>
- <section>${canEdit?'<button class="btn pri" id="saveplan">儲存說課</button>':''}${ME===s.host?`<div class="row" style="margin-top:8px"><input id="tplname" placeholder="模板名稱，例如：我的化學說課模板" style="flex:1"><button class="btn" id="savetpl">把說課項目存成我的模板</button></div>`:''}</section>`;
- const collect=()=>{$$('[data-f]').forEach(t=>s.plan.fields[+t.dataset.f].val=t.value);$$('[data-x]').forEach(t=>s.plan.extras[+t.dataset.x]=t.value);$$('[data-cap]').forEach(t=>s.plan.images[+t.dataset.cap].cap=t.value);
-  $$('[data-expwhy]').forEach(t=>{const id=t.dataset.expwhy;s.plan.expected[id]={...(s.plan.expected[id]||{}),why:t.value};});};
+  <div class="row">${s.planLocked?'<span class="lock">說課已鎖定</span>':'<span class="muted">說課尚未鎖定，授課教師與主持人可編輯</span>'}${ME===s.host?`<button class="btn sm" id="lock">${s.planLocked?'解鎖說課（要修改時）':'鎖定說課'}</button>`:''}</div></section>
+
+ <section><h2>① 說課內容</h2>
+  ${canEdit?`<div class="row tplbar"><button class="btn sm ${EDITQ?'pri':''}" id="editq">${EDITQ?'完成編輯題目':'編輯題目'}</button><select id="tplpick"><option value="">換成其他模板…</option>${tpls.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('')}</select><button class="btn sm" id="savetpl">存成我的模板</button></div>`:''}
+  ${EDITQ?`<p class="lock">編輯題目中：可以改題目文字、設必填、調整順序、刪除或新增題目。已填的內容會保留。</p>`:'<p class="muted">每題下方的灰字是白話說明，照著回答就好。「評量證據、教學活動、引導問題、迷思概念」每一列只寫一件事，等一下在 ③ 會用到。</p>'}
+  ${main}
+  ${EDITQ?`<div class="row"><select id="newtype">${ITYPES.map(([t,l])=>`<option value="${t}">${l}</option>`).join('')}</select><button class="btn sm" id="newq">＋新增題目</button></div>`:''}
+  ${adv||EDITQ?`<details class="adv" ${EDITQ?'open':''}><summary>進階（選填）</summary>${adv||'<p class="muted">勾「收進進階」的題目會放在這裡。</p>'}</details>`:''}
+  <div class="q9"><div class="qt"><b>討論時的照片</b><span class="opt">選填，最多 4 張，自動壓縮</span></div><div class="imgs">${s.plan.images.map((im,i)=>`<figure><img src="${im.src}"><figcaption><input data-cap="${i}" value="${esc(im.cap)}" placeholder="說明" ${dis}>${canEdit?`<button class="link" data-delimg="${i}">刪除</button>`:''}</figcaption></figure>`).join('')}</div>${canEdit&&s.plan.images.length<4?'<input type="file" id="img" accept="image/*" multiple>':''}</div></section>
+
+ <section><h2>② 這節課要看哪幾個 QT 指標？（勾 2～4 項）</h2><p class="muted">點指標的提問可展開五級量尺。勾選的順序決定顏色。</p>
+  <div class="qtpick">${QTIDS.map(id=>`<div class="qp ${f.includes(id)?'on':''}" style="${fcol(id)?`--fc:${fcol(id)}`:''}"><label><input type="checkbox" value="${id}" ${f.includes(id)?'checked':''} ${dis}> <b>${id} ${QT[id].n}</b>${fcol(id)?` <span class="sw" style="background:${fcol(id)}"></span>`:''}</label><details><summary>${QT[id].q}</summary><div class="orig">${[5,4,3,2,1].map(k=>`<p><b>${k}</b>　${QT[id].lv[k]}</p>`).join('')}</div></details></div>`).join('')}</div>
+  ${f.length?`<h3>預期分數（依設計預估）</h3>${f.map(id=>`<div class="row">${chip(id)}${[1,2,3,4,5].map(k=>`<button class="sbtn ${s.plan.expected[id]?.v===k?'sel':''}" data-exp="${id}" data-n="${k}" ${dis}>${k}</button>`).join('')}<input data-expwhy="${id}" placeholder="為什麼" value="${esc(s.plan.expected[id]?.why||'')}" ${dis} style="flex:1"></div>`).join('')}`:''}</section>
+
+ <section><h2>③ 對一對：你寫的內容，會是哪個指標的證據？</h2>
+  <p class="muted">下面是你在 ① 用「多列」或「提問」寫的每一列。勾了＝觀課時點這一項，會算該指標的證據；有勾的項目才會變成觀課按鈕（提問一律會出現）。灰色「＋」是系統建議，點一下就勾上。</p>
+  ${!f.length?'<p class="muted">先在 ② 勾選指標。</p>':!its.length?'<p class="muted">先在 ① 的多列或提問題目寫幾列。</p>':`${noEv.length?`<p class="lock">${noEv.map(id=>id+' '+QT[id].n).join('、')} 還沒有對到任何一列：觀課者會找不到它的證據。請勾一列，或在 ① 補寫一列。</p>`:''}
+  <table class="tb map"><tr><th>① 裡寫的內容</th>${f.map(id=>`<th>${chip(id)}</th>`).join('')}<th>建議</th></tr>${its.map(alRow).join('')}</table>`}</section>
+ <section>${canEdit?'<button class="btn pri" id="saveplan">儲存說課</button>':''}</section>`;
+ if($('#pickT'))$('#pickT').onchange=e=>{s.teacher=e.target.value;save();render();};
+ if($('#lock'))$('#lock').onclick=()=>{s.planLocked=!s.planLocked;EDITQ=false;save();render();};
  $$('[data-meta]').forEach(i=>i.onchange=()=>{s.meta[i.dataset.meta]=i.value;save();nav();});
- $$('[data-mhost]').forEach(b=>b.onclick=()=>{if(confirm('把主持人轉給 '+USERS[b.dataset.mhost]+'？轉出後你就不能推進狀態。')){s.host=b.dataset.mhost;save();}});
+ $$('[data-mhost]').forEach(b=>b.onclick=()=>{if(confirm('把主持人轉給 '+USERS[b.dataset.mhost]+'？轉出後你就不能推進狀態。')){s.host=b.dataset.mhost;save();render();}});
  $$('[data-mrm2]').forEach(b=>b.onclick=()=>{const u=b.dataset.mrm2;if(confirm('移除 '+USERS[u]+'？')){s.members=s.members.filter(x=>x!==u);delete s.memberNames[u];if(s.teacher===u)s.teacher=s.host;save();render();}});
  if($('#door'))$('#door').onchange=()=>{s.doorLocked=$('#door').checked;save();};
- if($('#pickT'))$('#pickT').onchange=e=>{s.teacher=e.target.value;save();render();};
- if($('#lock'))$('#lock').onclick=()=>{collect();s.planLocked=!s.planLocked;save();render();};
- if($('#savetpl'))$('#savetpl').onclick=()=>{const n=$('#tplname').value.trim();if(!n)return alert('請先輸入模板名稱');const t={id:'my-'+Date.now(),name:n,fields:s.plan.fields.map(f=>[f.label,f.req])};MYTPL.push(t);FB.saveTemplates(MYTPL).then(()=>alert('已存成「'+n+'」')).catch(e=>alert('存模板失敗：'+(e.code||e.message)));};
  if(!canEdit)return;
- const setMap=(k,tags)=>{s.plan.map[k]=tags;};
- $$('[data-kst]').forEach(b=>b.onclick=e=>{e.preventDefault();collect();KF.st=b.dataset.kst;KF.open=1;plan();});
- if($('#kchem'))$('#kchem').onchange=()=>{collect();KF.chem=$('#kchem').checked;KF.open=1;plan();};
- if($('#kq'))$('#kq').oninput=()=>{KF.q=$('#kq').value;KF.open=1;const p=$('#kq').selectionStart;collect();plan();const k=$('#kq');k.focus();k.setSelectionRange(p,p);};
- $$('[data-pre]').forEach(b=>b.onclick=e=>{e.preventDefault();collect();KF.open=1;const [i,p]=b.dataset.pre.split('|'),f=s.plan.fields[+i];f.pick=f.pick||[];f.pick=f.pick.includes(p)?f.pick.filter(x=>x!==p):[...f.pick,p];save();plan();});
- $('#addx').onclick=()=>{collect();s.plan.extras.push('');save();plan();};
- $$('.qtpick input').forEach(c=>c.onchange=()=>{collect();const f=$$('.qtpick input:checked').map(x=>x.value);if(f.length>4){c.checked=false;return alert('最多 4 項');}s.plan.focus=f;save();plan();});
- $$('[data-exp]').forEach(b=>b.onclick=()=>{collect();const id=b.dataset.exp;s.plan.expected[id]={...(s.plan.expected[id]||{}),v:+b.dataset.v};save();plan();});
- $$('[data-mk]').forEach(c=>c.onchange=()=>{collect();const k=c.dataset.mk,id=c.dataset.mi,t=mapOf(k).filter(x=>x!==id);if(c.checked)t.push(id);setMap(k,t);save();plan();});
- const evSet=f=>{const l=evList().map(x=>({...x}));f(l);s.plan.events=l;};
- $$('[data-basis]').forEach(b=>b.onclick=()=>showTip(basisText(b.dataset.basis)));
- $$('[data-et]').forEach(t=>t.onchange=()=>{collect();evSet(l=>l[+t.dataset.et].t=t.value.trim()||'（未命名）');save();});
- $$('[data-es]').forEach(t=>t.onchange=()=>{collect();evSet(l=>l[+t.dataset.es].s=t.value.trim());save();});
- $$('[data-eshow]').forEach(sl=>sl.onchange=()=>{collect();evSet(l=>{const x=l[+sl.dataset.eshow];delete x.more;delete x.off;if(sl.value!=='main')x[sl.value]=1;});save();plan();});
- $$('[data-edel]').forEach(b=>b.onclick=()=>{const i=+b.dataset.edel;if(!confirm('刪除「'+evList()[i].t+'」？'))return;collect();evSet(l=>l.splice(i,1));save();plan();});
- if($('#eadd'))$('#eadd').onclick=()=>{const t=prompt('新的課堂現象名稱（例如：學生用科學用語解釋）');if(!t)return;collect();evSet(l=>l.push({k:'C'+uid8(),t:t.trim(),s:''}));save();plan();};
- if($('#mreset'))$('#mreset').onclick=()=>{if(confirm('把課堂現象和對應都恢復成系統預設？你改過的名稱與新增的現象會消失。')){collect();s.plan.map={};delete s.plan.events;save();plan();}};
- $$('[data-delimg]').forEach(b=>b.onclick=()=>{collect();s.plan.images.splice(+b.dataset.delimg,1);save();plan();});
- if($('#img'))$('#img').onchange=async e=>{collect();for(const f of [...e.target.files].slice(0,4-s.plan.images.length))s.plan.images.push({src:await shrink(f),cap:''});save();plan();};
- $('#saveplan').onclick=()=>{collect();const miss=s.plan.fields.filter(f=>f.req&&!f.val.trim()).map(f=>f.label);if(s.plan.focus.length<2)miss.push('重點指標至少 2 項');save();alert(miss.length?'已儲存，但還沒填：\n'+miss.join('\n'):'已儲存');};}
+ const re=()=>plan(),I=i=>PI()[+i];
+ $('#editq').onclick=()=>{EDITQ=!EDITQ;re();};
+ $('#tplpick').onchange=e=>{const t=tpls.find(x=>x.id===e.target.value);if(!t)return;if(!confirm('換成「'+t.name+'」？目前題目的內容會清空（③ 的勾選也會清空）。')){e.target.value='';return;}s.plan.items=tplItems(t);s.plan.align={};save();re();};
+ $('#savetpl').onclick=()=>{const nm=prompt('模板名稱（只存題目，不存你填的內容）','我的說課模板');if(!nm)return;const t={id:'my-'+Date.now(),name:nm.trim(),items:PI().map(({val,rows,lens,codes,...q})=>q)};MYTPL.push(t);FB.saveTemplates(MYTPL).then(()=>flash('已存成模板「'+t.name+'」')).catch(e=>alert('存模板失敗：'+(e.code||e.message)));};
+ $$('[data-qtitle]').forEach(t=>t.onchange=()=>{I(t.dataset.qtitle).title=t.value.trim()||'（未命名題目）';save();});
+ $$('[data-qhint]').forEach(t=>t.onchange=()=>{I(t.dataset.qhint).hint=t.value.trim();save();});
+ $$('[data-qreq]').forEach(c=>c.onchange=()=>{I(c.dataset.qreq).req=c.checked?1:0;save();});
+ $$('[data-qadv]').forEach(c=>c.onchange=()=>{I(c.dataset.qadv).adv=c.checked?1:0;save();re();});
+ const mv=(i,d)=>{const L=PI(),j=i+d;if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];save();re();};
+ $$('[data-qup]').forEach(b=>b.onclick=()=>mv(+b.dataset.qup,-1));$$('[data-qdn]').forEach(b=>b.onclick=()=>mv(+b.dataset.qdn,1));
+ $$('[data-qdel]').forEach(b=>b.onclick=()=>{const it=I(b.dataset.qdel);if(!confirm('刪除題目「'+it.title+'」？它的內容和 ③ 的勾選會一起刪除。'))return;(it.rows||[]).forEach(r=>delete s.plan.align[it.id+':'+r.id]);PI().splice(+b.dataset.qdel,1);save();re();});
+ if($('#newq'))$('#newq').onclick=()=>{const t=prompt('題目名稱（之後可在下方補淺灰色白話說明）');if(!t)return;PI().push(blankItem({id:'q'+uid8(),type:$('#newtype').value,title:t.trim(),req:0}));save();re();};
+ $$('[data-tv]').forEach(t=>t.onchange=()=>{I(t.dataset.tv).val=t.value;save();});
+ $$('[data-row]').forEach(t=>t.onchange=()=>{const [i,j]=t.dataset.row.split('|');I(i).rows[+j].t=t.value;save();re();});
+ $$('[data-radd]').forEach(b=>b.onclick=()=>{const i=b.dataset.radd;I(i).rows.push({id:uid8(),t:'',c:''});save();re();setTimeout(()=>{const l=$$(`[data-row^="${i}|"]`).pop();l&&l.focus();},20);});
+ $$('[data-rdel]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.rdel.split('|'),it=I(i),r=it.rows[+j];if(r.t&&!confirm('刪除「'+r.t+'」？'))return;delete s.plan.align[it.id+':'+r.id];it.rows.splice(+j,1);save();re();});
+ $$('[data-qc]').forEach(b=>b.onclick=()=>{const [i,j,c]=b.dataset.qc.split('|');I(i).rows[+j].c=c;save();re();});
+ $$('[data-lens]').forEach(b=>b.onclick=()=>{let [i,l]=b.dataset.lens.split('|');if(l==='+'){l=prompt('自訂大概念');if(!l)return;l=l.trim();}const it=I(i);it.lens=it.lens.includes(l)?it.lens.filter(x=>x!==l):[...it.lens,l];save();re();});
+ $$('[data-kst]').forEach(b=>b.onclick=()=>{KF.st=b.dataset.kst;KF.open=1;re();});
+ if($('#kchem'))$('#kchem').onchange=()=>{KF.chem=$('#kchem').checked;KF.open=1;re();};
+ if($('#kq'))$('#kq').oninput=()=>{KF.q=$('#kq').value;KF.open=1;const p=$('#kq').selectionStart;re();const k=$('#kq');k.focus();k.setSelectionRange(p,p);};
+ $$('[data-kadd]').forEach(b=>b.onclick=()=>{const [i,c]=b.dataset.kadd.split('|'),it=I(i);it.codes=it.codes.includes(c)?it.codes.filter(x=>x!==c):[...it.codes,c];KF.open=1;save();re();});
+ $$('[data-kdel]').forEach(b=>b.onclick=()=>{const [i,c]=b.dataset.kdel.split('|');I(i).codes=I(i).codes.filter(x=>x!==c);save();re();});
+ $$('.qtpick input').forEach(c=>c.onchange=()=>{const sel=$$('.qtpick input:checked').map(x=>x.value);if(sel.length>4){c.checked=false;return alert('最多 4 項');}s.plan.focus=[...s.plan.focus.filter(x=>sel.includes(x)),...sel.filter(x=>!s.plan.focus.includes(x))];save();re();});
+ $$('[data-exp]').forEach(b=>b.onclick=()=>{const id=b.dataset.exp;s.plan.expected[id]={...(s.plan.expected[id]||{}),v:+b.dataset.n};save();re();});
+ $$('[data-expwhy]').forEach(t=>t.onchange=()=>{const id=t.dataset.expwhy;s.plan.expected[id]={...(s.plan.expected[id]||{}),why:t.value};save();});
+ $$('[data-al]').forEach(c=>c.onchange=()=>{const [k,id]=c.dataset.al.split('|'),a=(s.plan.align[k]||[]).filter(x=>x!==id);if(c.checked)a.push(id);s.plan.align[k]=a;save();re();});
+ $$('[data-alrec]').forEach(b=>b.onclick=()=>{const [k,id]=b.dataset.alrec.split('|');s.plan.align[k]=[...(s.plan.align[k]||[]),id];save();re();});
+ $$('[data-cap]').forEach(t=>t.onchange=()=>{s.plan.images[+t.dataset.cap].cap=t.value;save();});
+ $$('[data-delimg]').forEach(b=>b.onclick=()=>{s.plan.images.splice(+b.dataset.delimg,1);save();re();});
+ if($('#img'))$('#img').onchange=async e=>{for(const fl of [...e.target.files].slice(0,4-s.plan.images.length))s.plan.images.push({src:await shrink(fl),cap:''});save();re();};
+ $('#saveplan').onclick=()=>{const miss=[];PI().forEach(it=>{if(!it.req)return;const ok=it.type==='text'?(it.val||'').trim():it.type==='pick'?(it.lens.length||it.codes.length):it.rows.some(r=>(r.t||'').trim());if(!ok)miss.push(it.title);});if(f.length<2)miss.push('② 重點指標至少 2 項');PI().forEach(it=>{if(it.type==='qs'&&it.rows.some(r=>(r.t||'').trim()&&!r.c))miss.push('「'+it.title+'」有問題還沒點分類');});save();alert(miss.length?'已儲存，但還沒完成：\n・'+miss.join('\n・'):'已儲存');};}
 
-/* ---------- 觀課 ---------- */
 let QUICK=null;
 function obs(){
  const s=S();
- if(!isObs(ME)){$('#main').innerHTML=`<section><p>${ME===s.teacher?'你是授課教師，觀課頁由觀課者使用；請到議課頁做實施後自評。':'請先用代碼加入這間觀議課室。'}</p></section>`;return;}
+ if(!s.members.includes(ME)){$('#main').innerHTML='<section><p>請先用代碼加入這間觀議課室。</p></section>';return;}
+ const selfRec=ME===s.teacher;
  const o=s.obs[ME]=s.obs[ME]||{meta:{name:USERS[ME]||'',date:s.meta.date,start:s.meta.start,end:s.meta.end,cls:s.meta.cls,room:s.meta.room},modes:[],log:[]};
  o.log.forEach(e=>{if(!e.id)e.id=uid8();});
  const can=s.state==='觀課中'||s.state==='評分中',focus=s.plan.focus;
@@ -316,8 +386,9 @@ function obs(){
  const evBtn=x=>`<button class="ev" data-k="${x.k}"><b>${esc(x.t)}</b><small>${esc(x.s||'')}</small><span class="n">${cnt(x.k)}</span><span class="cs">${mapOf(x.k).map(t=>chip(t)).join('')}</span><span class="i" data-h="${x.k}">i</span></button>`;
  const qe=QUICK&&o.log.find(e=>e.id===QUICK.id);
  $('#main').innerHTML=`
- <section class="banner"><b>核心問題</b>　${esc(pf(s,/核心問題/))}<br><b>觀課焦點</b>　${esc(pf(s,/特別看/))}</section>
+ <section class="banner"><b>學生要能</b>　${esc(byRole('goal').val||'')}<br><b>觀課焦點</b>　${esc(byRole('look').val||'')}</section>
  <details class="card"><summary>我的觀課紀錄資料（已自動帶入，可以改）</summary><div class="form">${[['name','觀課者'],['date','日期'],['start','開始'],['end','結束'],['cls','班級'],['room','教室']].map(([k,l])=>`<label>${l}<input data-m="${k}" value="${esc(o.meta[k])}" ${k==='date'?'type="date"':(k==='start'||k==='end')?'type="time"':''}></label>`).join('')}</div></details>
+ ${selfRec?'<p class="lock">你是授課教師：這裡的紀錄標為「授課者自記」，只有你看得到，不列入觀課者統計與報告。</p>':''}
  ${can?'':`<p class="lock">目前狀態「${s.state}」，主持人推進到「觀課中」後才能點選。</p>`}
  <section><h2>重點指標（累計次數，只看不點）</h2><div class="tally">${focus.map(id=>`<div class="tl f" style="--fc:${fcol(id)}"><b>${tagN(id)}</b><span>${id} ${QT[id].n}</span></div>`).join('')}${others.map(id=>`<div class="tl"><b>${tagN(id)}</b><span>${id} ${QT[id].n}</span></div>`).join('')}</div></section>
  <section><h2>教學模式（可同時開，各自計時）</h2><div class="grid">${MODES.map(m=>{const on=o.modes.find(x=>x.m===m[0]&&x.e==null);return `<button class="mode ${on?'on':''}" data-mode="${m[0]}" style="--c:${m[2]}"><b>${m[1]}</b><small>${on?'進行中，'+hm(on.s)+' 起':''}</small></button>`}).join('')}</div></section>
@@ -415,8 +486,8 @@ function vizBlock(viewMode){const s=S(),all=vis(),us=all,m=viewMode==='avg'?'avg
  const dur=u=>{const o=s.obs[u],[a,b]=range([u]),tot=Math.max(1,b-a);return MODES.map(md=>o.modes.filter(x=>x.m===md[0]).reduce((t,x)=>t+((x.e??b)-x.s),0)/tot*100);};
  const mk=(fn,tf)=>{const ss=us.map(u=>({name:label(u),color:pc(u),vals:fn(u),tips:tf?tf(u):null}));return m==='avg'?[avgS(ss)]:ss;};
  const segs=u=>MODES.map(md=>s.obs[u].modes.filter(x=>x.m===md[0]).map(x=>hm(x.s)+'–'+(x.e!=null?hm(x.e):'結束')).join('\n'));
- const planned=['事實性問題','概念性問題','辯論性問題'].map(n=>lines(pf(s,new RegExp('^'+n))).length);
- const qss=mk(u=>['Q1','Q2','Q3'].map(k=>s.obs[u].log.filter(e=>e.k===k).length),u=>['Q1','Q2','Q3'].map(k=>lst(s.obs[u].log.filter(e=>e.k===k))));qss.unshift({name:'說課預定',color:'#d9d2bf',vals:planned,tips:['事實性問題','概念性問題','辯論性問題'].map(n=>lines(pf(s,new RegExp('^'+n))).join('\n'))});
+ const pq=PI().filter(it=>it.type==='qs').flatMap(it=>it.rows).filter(x=>(x.t||'').trim()),planned=['f','c','d'].map(c=>pq.filter(x=>x.c===c).length);
+ const qss=mk(u=>['f','c','d'].map(c=>s.obs[u].log.filter(e=>qClassOf(e)===c).length),u=>['f','c','d'].map(c=>lst(s.obs[u].log.filter(e=>qClassOf(e)===c))));qss.unshift({name:'說課預定',color:'#d9d2bf',vals:planned,tips:['f','c','d'].map(c=>pq.filter(x=>x.c===c).map(x=>x.t).join('\n'))});
  const isTag=CUMK.includes('.');const cum=series(us,m,u=>{let c=0;return s.obs[u].log.filter(e=>isTag?e.tags.includes(CUMK):e.k===CUMK).map(e=>[e.t,++c]);});
  const opts=[...['Q1','Q2','Q3','A1','A2','R1'].map(k=>[k,EV[k].t]),...s.plan.focus.map(id=>[id,id+' '+QT[id].n+'（標籤）'])];
  return `<h3>1　觀察時間軸</h3>${viewMode==='avg'?'<p class="muted">時間軸與事件分布是個別紀錄，不做平均。</p>':''}${chTimeline(all)}
@@ -480,7 +551,8 @@ function report(){const s=S();if(stIdx()<3){$('#main').innerHTML='<section><p cl
  $('#main').innerHTML=`<section class="noprint"><h2>列印設定</h2><div class="pk">要印的段落：${RSEC.map(([k,t])=>`<label class="ck"><input type="checkbox" data-rs="${k}" ${POFF.has(k)?'':'checked'}> ${t.replace(/^.、/,'')}</label>`).join('')}</div>${pk}
   <div class="row" style="margin-top:8px"><button class="btn pri" onclick="window.print()">列印／存成 PDF</button><span class="muted">報告中觀課者以 A、B、C 呈現；沒勾的段落在畫面上變淡，列印時不會出現。</span></div></section>
  <article class="rep"><h1>QT 觀議課報告</h1><p>${s.meta.date}　${s.meta.start}–${s.meta.end}　${esc(s.meta.school)}　${esc(s.meta.subject)}　${esc(s.meta.cls)}　${esc(s.meta.room)}<br>單元：${esc(s.meta.unit)}　｜　授課教師：${USERS[s.teacher]}　｜　主持人：${USERS[s.host]}　｜　觀課者 ${people().length} 人${all.length<people().length?`（本報告顯示觀課者 ${all.map(ab).join('、')}）`:''}</p>
- ${sec('plan',s.plan.fields.filter(f=>f.val||(f.pick||[]).length).map(f=>`<p><b>${esc(f.label)}</b>：${(f.pick||[]).map(c=>'<br>'+esc(c+' '+(KG[c]||''))).join('')}${(f.pick||[]).length&&f.val?'<br>':''}${esc(f.val)}</p>`).join('')+s.plan.extras.filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join('')+(s.plan.images.length?`<div class="imgs">${s.plan.images.map(im=>`<figure><img src="${im.src}"><figcaption>${esc(im.cap)}</figcaption></figure>`).join('')}</div>`:''))}
+ ${sec('plan',(()=>{const ck=it=>it.type==='text'?(it.val||'').trim():it.type==='pick'?(it.lens.length||it.codes.length):it.rows.some(r=>(r.t||'').trim());
+  return PI().filter(ck).map(it=>it.type==='text'?`<p><b>${esc(it.title)}</b><br>${esc(it.val)}</p>`:it.type==='pick'?`${it.lens.length?`<p><b>大概念</b>：${esc(it.lens.join('、'))}</p>`:''}${it.codes.length?`<p><b>課綱學習內容</b></p><ul>${it.codes.map(c=>`<li>${c} ${esc(KG[c]||'')}</li>`).join('')}</ul>`:''}`:`<p><b>${esc(it.title)}</b></p><ul>${it.rows.filter(r=>(r.t||'').trim()).map(r=>`<li>${esc(r.t)}${r.c?'（'+QCN[r.c]+'）':''}</li>`).join('')}</ul>`).join('')+(s.plan.images.length?`<div class="imgs">${s.plan.images.map(im=>`<figure><img src="${im.src}"><figcaption>${esc(im.cap)}</figcaption></figure>`).join('')}</div>`:'');})())}
  ${sec('viz',viz)}${sec('avg',vavg)}
  ${sec('qt',dots+`<table class="tb"><tr><th>指標</th><th>預期</th><th>自評</th>${all.map(u=>`<th>觀課者${ab(u)}</th>`).join('')}<th>共識</th></tr>${s.plan.focus.map(id=>`<tr><td>${id} ${QT[id].n}</td><td>${s.plan.expected[id]?.v||''}</td><td>${s.self[id]?.v||''}</td>${all.map(u=>`<td>${s.scores[u]?.[id]?.v||''}</td>`).join('')}<td>${s.consensus[id]||''}</td></tr>`).join('')}</table>`)}
  ${sec('pts',(ANON=true,pointsBlock().replace(/<\/?section>/g,'').replace('<h2>觀課者提出的討論點</h2>','')))}${(ANON=false,'')}
@@ -493,9 +565,8 @@ function report(){const s=S();if(stIdx()<3){$('#main').innerHTML='<section><p cl
 /* ---------- QT 原文、管理者 ---------- */
 function guide(){$('#main').innerHTML=`<section><h2>QT 課堂實務指引：18 項指標的核心提問與五級量尺</h2><p class="muted">${SRC}<br>正式版會把你附的中英對照網頁改成同一套風格放在這裡（含英文原文）。</p>
  ${QTIDS.map(id=>`<details class="card"><summary><b>${id} ${QT[id].n}</b>　${QT[id].q}</summary><div class="orig">${[5,4,3,2,1].map(v=>`<p><b>${v}</b>　${QT[id].lv[v]}</p>`).join('')}</div></details>`).join('')}</section>`;}
-function admin(){$('#main').innerHTML=`<section><h2>管理者</h2><p class="muted">維護系統模板；不會自動看到別人的觀議課室內容。QT 指標內容一律來自原文頁，不需要手動維護。</p></section>
- <section><h2>系統模板</h2>${DB.sysTemplates.map(t=>`<div class="card"><b>${esc(t.name)}</b><br><span class="muted">${t.fields.map(f=>f[0]+(f[1]?'（必填）':'')).join('、')}</span></div>`).join('')}</section>`;}
-document.addEventListener('click',ev=>{const el=ev.target.closest&&ev.target.closest('svg *');const box=$('#tip');if(!el){if(box&&!ev.target.closest('#tip'))box.remove();return;}
+function admin(){$('#main').innerHTML=`<section><h2>管理者</h2><p class="muted">管理者不會自動看到別人的觀議課室內容。說課模板跟著使用者走：每位授課教師或主持人可在說課頁「編輯題目」後存成自己的模板；QT 指標內容一律來自「QT 原文」頁。</p></section>`;}
+document.addEventListener('click',ev=>{const el=ev.target.closest&&ev.target.closest('svg *');const box=$('#tip');if(!el){if(box&&!ev.target.closest('#tip')&&Date.now()-(+box.dataset.t||0)>400)box.remove();return;}
  const t=el.querySelector(':scope>title');if(!t)return;let b=box||Object.assign(document.createElement('div'),{id:'tip'});b.innerHTML=`<button class="link x" onclick="this.parentNode.remove()">×</button><div>${esc(t.textContent)}</div>`;document.body.appendChild(b);});
 window.QTBOOT=async(user)=>{if(!user){ME=null;closeSession();$('#tabs').innerHTML='';$('#status').innerHTML='';$('#who').innerHTML='';$('#main').innerHTML=`<section class="login"><h2>QT 觀議課助手</h2><p>請用 Google 帳號登入。登入後可以建立觀議課室，或用代碼加入夥伴的觀議課室。</p><button class="btn pri" id="gin">用 Google 登入</button><p class="muted">${SRC}</p></section>`;$('#gin').onclick=()=>FB.login().catch(e=>alert('登入失敗：'+(e.code||e.message)));return;}
  ME=user.uid;MEMAIL=user.email||'';USERS[ME]=user.displayName||MEMAIL;PAGE='home';try{await loadMy();}catch(e){alert('讀取資料失敗：'+(e.code||e.message));}render();};
